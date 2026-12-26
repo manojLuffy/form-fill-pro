@@ -1,0 +1,346 @@
+body {
+  margin: 0;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+.panel {
+  --paper: #fff;
+  --ink: #16223b;
+  --muted: #565f75;
+  --quiet: #f4f6fc;
+  --border: #dee3ef;
+  --brand: #5141db;
+  --green: #08664f;
+  width: 352px;
+  padding: 18px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.panel header,
+.panel .row,
+.panel footer,
+.panel button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.panel header {
+  padding-bottom: 18px;
+}
+.panel h1 {
+  font-weight: 730;
+  letter-spacing: -0.6px;
+  font-size: 19px;
+}
+.panel h2 {
+  font-size: 16px;
+  font-weight: 660;
+}
+.panel button {
+  border-radius: 10px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+  padding: 8px 10px;
+  color: var(--ink);
+}
+.panel button:hover {
+  background: var(--quiet);
+}
+.panel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.panel button:focus-visible,
+.panel select:focus-visible,
+.panel textarea:focus-visible {
+  outline: 3px solid #988cff;
+  outline-offset: 2px;
+}
+.panel .settings,
+.panel .row button {
+  margin-left: auto;
+  color: var(--muted);
+}
+.panel .primary {
+  justify-content: flex-start;
+  background: linear-gradient(115deg, #5948e7, #4937c7);
+  color: #fff;
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  font-size: 15px;
+}
+.panel .primary:hover {
+  background: #4131b9;
+}
+.panel kbd {
+  margin-left: auto;
+  font: 500 11px system-ui;
+  padding: 3px 6px;
+  border: 1px solid #ffffff47;
+  background: #ffffff19;
+  border-radius: 5px;
+}
+.panel .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 10px 0;
+}
+.panel .pair button,
+.panel select,
+.panel textarea,
+.panel input {
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px #15244309;
+}
+.panel .tools {
+  border-top: 1px solid var(--border);
+  padding: 8px 0;
+  margin-top: 14px;
+}
+.panel .tools button,
+.panel .ai button {
+  width: 100%;
+  justify-content: flex-start;
+}
+.panel .tools svg,
+.panel .pair svg {
+  color: var(--brand);
+}
+.panel p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.panel .hint {
+  padding: 0 3px;
+}
+.panel select,
+.panel textarea,
+.panel input {
+  background: var(--paper);
+  width: 100%;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.panel:has(.preview) {
+  width: 416px;
+}
+.panel textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  resize: vertical;
+  min-height: 266px;
+  margin-top: 12px;
+  font:
+    12px/1.65 Consolas,
+    monospace;
+  background: var(--quiet);
+}
+.panel .preview,
+.panel .ai {
+  margin-bottom: 12px;
+}
+.panel footer {
+  color: var(--green);
+  background: #eaf9f2;
+  min-height: 39px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 560;
+}
+.panel footer svg {
+  flex-shrink: 0;
+}
+.panel footer.warning {
+  background: #fff4dc;
+  color: #734711;
+}
+@media (prefers-color-scheme: dark) {
+  .panel {
+    --paper: #161a28;
+    --ink: #f4f5fe;
+    --muted: #b1bbd3;
+    --quiet: #24293d;
+    --border: #353c55;
+    --brand: #a69cff;
+  }
+  .panel footer:not(.warning) {
+    background: #143930;
+    color: #9cebd1;
+  }
+}
+
+.panel .saved {
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+  margin-top: 13px;
+}
+.panel .saved.screen {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.panel .saved .row {
+  gap: 5px;
+}
+.panel .saved h2 {
+  font-size: 15px;
+}
+.panel .saved .row .save,
+.panel .saved .choices button {
+  color: var(--brand);
+  gap: 5px;
+  min-height: 32px;
+  padding: 6px;
+  font-size: 12px;
+}
+.panel .saved .row .manage {
+  margin: 0;
+  padding: 7px;
+  min-height: 32px;
+}
+.panel .saved p {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.panel .saved .name {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin-top: 12px;
+}
+.panel .saved .name input {
+  margin: 5px 0 3px;
+  font-weight: 400;
+}
+.panel .saved input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.panel .saved .choices {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.panel .saved .answers,
+.panel .saved .manage-list,
+.panel .saved .replays {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 4px 0 12px;
+  max-height: 207px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.panel .saved .manage-list {
+  max-height: 350px;
+  margin-top: 12px;
+}
+.panel .saved .answers label,
+.panel .saved .manage-list > div {
+  display: flex;
+  align-items: center;
+  padding: 9px 10px;
+  gap: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.panel .saved .answers label {
+  cursor: pointer;
+  padding: 5px 10px;
+  line-height: 1.2;
+}
+.panel .saved .answers label:hover {
+  background: var(--quiet);
+}
+.panel .saved .answers label + label,
+.panel .saved .manage-list > div + div {
+  border-top: 1px solid var(--border);
+}
+.panel .saved .answers input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--brand);
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+.panel .saved small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+.panel .saved strong {
+  font-weight: 650;
+}
+.panel .saved .manage-list span {
+  flex: 1;
+  min-width: 0;
+}
+.panel .saved .manage-list button {
+  padding: 6px;
+  min-height: 32px;
+}
+.panel .saved .danger {
+  background: #a62a43;
+  color: white;
+}
+.panel .saved .replays {
+  max-height: 112px;
+  border: 0;
+  margin: 3px 0 0;
+}
+.panel .saved .replays button {
+  width: 100%;
+  justify-content: flex-start;
+  background: var(--quiet);
+  color: var(--brand);
+  gap: 9px;
+}
+.panel .saved .replays button:hover {
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.panel .saved .replays button:focus-visible {
+  outline-offset: -3px;
+}
+.panel .saved .replays button + button {
+  margin-top: 4px;
+}
+.panel .saved .replays strong {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--ink);
+}
+.panel .saved .replays svg {
+  flex: none;
+}
+.panel .saved .replays span {
+  margin-left: auto;
+  font-size: 12px;
+}
+.panel .saved .primary {
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 44px;
+  text-align: left;
+}
+.panel .saved .primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.panel footer {
+  overflow-wrap: anywhere;
+}

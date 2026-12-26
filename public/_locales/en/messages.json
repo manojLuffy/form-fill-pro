@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Form Fill Pro",
+    "description": "The display name of the extension."
+  },
+  "extensionDescription": {
+    "message": "Save and replay form answers, generate test data and copy Playwright steps.",
+    "description": "The description of the extension."
+  }
+}
