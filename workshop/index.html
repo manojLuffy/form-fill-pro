@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Form Fill Pro · Workshop playground</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5fa;
+        color: #18213b;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 6vh 26px;
+      }
+      header,
+      aside,
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        padding-bottom: 28px;
+        border-bottom: 1px solid #d5d8e8;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .logo {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #5244d9;
+        color: white;
+      }
+      header small {
+        margin-left: auto;
+        color: #10684a;
+        background: #daf1e8;
+        border-radius: 20px;
+        padding: 5px 13px;
+        font-size: 13px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 4fr 5fr;
+        gap: 6%;
+        padding: 6vh 0;
+      }
+      .intro {
+        padding: 20px 0;
+      }
+      .overline {
+        color: #5141d1;
+        font-weight: 750;
+        font-size: 12px;
+        letter-spacing: 1.6px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(36px, 4.6vw, 55px);
+        line-height: 1.06;
+        letter-spacing: -2.5px;
+        margin: 12px 0 24px;
+      }
+      .intro p,
+      aside,
+      li {
+        color: #505b76;
+      }
+      ol {
+        padding: 0;
+        list-style: none;
+        counter-reset: n;
+        margin: 30px 0;
+      }
+      li {
+        margin: 19px 0;
+        padding-left: 42px;
+        position: relative;
+        counter-increment: n;
+        font-size: 15px;
+      }
+      li:before {
+        content: counter(n);
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #e6e2fe;
+        color: #4637bc;
+        font-size: 13px;
+        font-weight: 700;
+        width: 28px;
+        height: 28px;
+        position: absolute;
+        left: 0;
+        top: -2px;
+      }
+      strong {
+        font-weight: 650;
+        color: #19223c;
+      }
+      aside {
+        font-size: 13px;
+        border-left: 3px solid #a39bec;
+        padding: 2px 14px;
+      }
+      form {
+        padding: 30px;
+        background: #fff;
+        border: 1px solid #e1e3ef;
+        box-shadow: 0 16px 36px #3224660b;
+        border-radius: 20px;
+        display: grid;
+        gap: 17px;
+        grid-template-columns: 1fr 1fr;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: -0.7px;
+      }
+      .wide,
+      h2,
+      .buttons,
+      output {
+        grid-column: 1/-1;
+      }
+      label {
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 620;
+      }
+      input,
+      select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin-top: 6px;
+        padding: 11px 12px;
+        border: 1px solid #cbd0e2;
+        border-radius: 9px;
+        background: white;
+        color: #19223c;
+        font: 400 15px system-ui;
+      }
+      input:focus,
+      select:focus,
+      button:focus-visible {
+        outline: 3px solid #d6ceff;
+        border-color: #5744d0;
+      }
+      input:invalid:not(:focus):not(:placeholder-shown) {
+        border-color: #dc776d;
+      }
+      .check {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 450;
+      }
+      .check input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #5141d1;
+      }
+      button {
+        font: 600 14px system-ui;
+        background: #5141d1;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 18px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #372ba8;
+      }
+      button[type="reset"] {
+        color: #34405e;
+        background: #eef0f8;
+      }
+      .buttons {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      output {
+        font-size: 14px;
+        color: #11664a;
+        font-weight: 600;
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 20px;
+        }
+        .layout {
+          display: block;
+          padding-top: 4px;
+        }
+        form {
+          padding: 20px;
+        }
+        .intro {
+          padding-bottom: 28px;
+        }
+        h1 {
+          font-size: 38px;
+        }
+        ol {
+          margin: 16px 0;
+        }
+      }
+      @media (max-width: 460px) {
+        form {
+          grid-template-columns: 1fr;
+        }
+        header {
+          font-size: 15px;
+        }
+        header small {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="logo"
+          ><svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13l3 3 5-5" /></svg></span
+        >Form Fill Pro <small>Sample form</small>
+      </header>
+      <div class="layout">
+        <div class="intro">
+          <span class="overline">TRY A SAMPLE FORM</span>
+          <h1>Fill it once. Use it again.</h1>
+          <p>Try a workshop signup with fictional details. This demo has no backend.</p>
+          <p><a href="../">Try Replay without installing the extension</a></p>
+          <ol>
+            <li>Type a few answers or use <strong>Fill page</strong> for sample data.</li>
+            <li>
+              Open <strong>Save form</strong>. Name it, uncheck Notes and save the selected answers.
+            </li>
+            <li>
+              Press <strong>Reset</strong> here. Open the extension, click
+              <strong>Replay</strong> beside your saved name and check the result. Try
+              <strong>Undo last fill</strong> too.
+            </li>
+          </ol>
+          <aside>
+            The extension stores saved answers in your Chrome profile. Use the folder icon to delete
+            them after the demo.
+          </aside>
+        </div>
+        <form autocomplete="off" id="registration">
+          <h2>Workshop registration</h2>
+          <label
+            >First name<input
+              name="firstName"
+              autocomplete="given-name"
+              required
+              placeholder="Alex"
+          /></label>
+          <label
+            >Last name<input name="lastName" autocomplete="family-name" required placeholder="Chen"
+          /></label>
+          <label class="wide"
+            >Email address<input type="email" name="email" required placeholder="alex@example.com"
+          /></label>
+          <label class="wide"
+            >Company<input name="company" required placeholder="Sample Studio"
+          /></label>
+          <label
+            >Workshop<select name="track" required>
+              <option value="">Choose one</option>
+              <option>Accessibility</option>
+              <option>Testing</option>
+              <option>Design</option>
+            </select></label
+          >
+          <label
+            >Seats<input
+              type="number"
+              min="1"
+              max="5"
+              name="quantity"
+              placeholder="1 to 5"
+              required
+          /></label>
+          <label class="wide">Notes<input name="notes" value="Keep my window seat" /></label>
+          <label class="check wide"
+            ><input name="subscribe" type="checkbox" />Subscribe to event emails</label
+          >
+          <div class="buttons">
+            <button type="button" id="check">Check form</button><button type="reset">Reset</button>
+          </div>
+          <output id="result" role="status">0 of 6 required fields filled</output>
+        </form>
+      </div>
+    </main>
+    <script>
+      const form = document.getElementById("registration");
+      const statusLine = document.getElementById("result");
+      function count() {
+        const done = Array.from(form.querySelectorAll("[required]")).filter(
+          (el) => el.value && el.validity.valid,
+        ).length;
+        statusLine.textContent = done + " of 6 required fields filled";
+      }
+      form.addEventListener("submit", (event) => event.preventDefault());
+      form.addEventListener("input", count);
+      form.addEventListener("reset", () => setTimeout(count));
+      document.getElementById("check").onclick = () => {
+        if (form.reportValidity()) statusLine.textContent = "All checks passed. No data sent.";
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Try Replay · Form Fill Pro</title>
+    <meta
+      name="description"
+      content="Try one-click form replay. Fill empty answers, keep your changes and undo the fill. No extension or sign-in needed."
+    />
+    <meta property="og:title" content="Form Fill Pro · Fill the blanks. Keep your edits." />
+    <meta
+      property="og:description"
+      content="Try the open-source Chrome extension’s Replay and Undo features in a sample report."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://manojluffy.github.io/form-fill-pro/" />
+    <meta property="og:image" content="https://manojluffy.github.io/form-fill-pro/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #17183b;
+        background: #f2f1fb;
+        font:
+          17px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 960px;
+        margin: auto;
+        padding: 40px 32px;
+      }
+      header,
+      .actions,
+      .field-head,
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      .field-head {
+        justify-content: space-between;
+      }
+      header {
+        color: #544f76;
+        font-size: 15px;
+      }
+      .brand {
+        color: #231f50;
+        font-weight: 750;
+        font-size: 20px;
+      }
+      .brand svg {
+        border-radius: 10px;
+        background: #5141d1;
+        padding: 7px;
+      }
+      h1 {
+        margin: 36px 0 10px;
+        font-size: clamp(35px, 5.2vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+      p {
+        margin: 0;
+        color: #514e71;
+      }
+      .comparison {
+        margin: 30px 0 16px;
+        border-radius: 24px;
+        background: white;
+        display: grid;
+        grid-template-columns: 40% 60%;
+        box-shadow: 0 10px 32px #28155b0b;
+      }
+      section,
+      form {
+        padding: 30px 34px;
+        min-width: 0;
+      }
+      section {
+        color: white;
+        background: #352a8b;
+        border-radius: 24px 0 0 24px;
+      }
+      h2 {
+        margin: 0 0 26px;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+      }
+      dl,
+      dd {
+        margin: 0;
+      }
+      dt,
+      label,
+      .flag {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      dt {
+        color: #d5d0ff;
+      }
+      dd,
+      input {
+        font: 600 19px/1.3 system-ui;
+        height: 50px;
+        margin: 6px 0 18px;
+      }
+      dd {
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #ffffff30;
+      }
+      input {
+        color: #242146;
+        border: 1px solid #c7c5dc;
+        border-radius: 10px;
+        padding: 0 14px;
+        width: 100%;
+      }
+      input::placeholder {
+        color: #736d8a;
+        font-weight: 400;
+      }
+      .field-head {
+        line-height: 21px;
+      }
+      .flag {
+        color: #414086;
+      }
+      [data-filled] input {
+        border-color: #64b9a4;
+        background: #effbf6;
+      }
+      [data-filled] .flag {
+        color: #08735b;
+      }
+      .actions {
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        border: 0;
+        padding: 12px 18px;
+        border-radius: 11px;
+        font: 650 16px system-ui;
+        background: #f0effb;
+        color: #352a8b;
+        cursor: pointer;
+      }
+      button:hover:enabled {
+        box-shadow: inset 0 0 0 2px #7469d4;
+      }
+      #replay {
+        background: #5141d1;
+        color: white;
+      }
+      button:disabled {
+        color: #73718b;
+        cursor: default;
+      }
+      button[type="reset"] {
+        margin-left: auto;
+        background: transparent;
+      }
+      :focus-visible {
+        outline: 3px solid #8075e2;
+        outline-offset: 2px;
+      }
+      output {
+        display: block;
+        font-size: 16px;
+        color: #403973;
+        font-weight: 600;
+        margin-top: 16px;
+      }
+      footer {
+        font-size: 14px;
+        color: #595575;
+        text-align: center;
+      }
+      a {
+        color: #4635b9;
+        font-weight: 650;
+        text-underline-offset: 3px;
+      }
+      header a {
+        padding: 11px 0;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 20px;
+        margin-top: 4px;
+      }
+      nav a {
+        padding: 12px 0;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 24px 16px;
+        }
+        header {
+          flex-wrap: wrap;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        h1 {
+          margin-top: 24px;
+        }
+        .comparison {
+          display: block;
+          margin-top: 20px;
+        }
+        section,
+        form {
+          padding: 22px 18px;
+        }
+        section {
+          border-radius: 24px 24px 0 0;
+        }
+        h2 {
+          font-size: 21px;
+          margin-bottom: 14px;
+        }
+        dl {
+          display: grid;
+          grid-template-columns: 34% auto;
+          align-items: center;
+          row-gap: 8px;
+        }
+        dd {
+          height: auto;
+          border: 0;
+          margin: 0;
+          font-size: 17px;
+        }
+        .actions {
+          gap: 6px;
+        }
+        button {
+          padding: 12px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="brand"
+          ><svg
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            stroke-width="2"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13l3 3 5-5" /></svg
+          >Form Fill Pro</span
+        >
+        <a href="https://github.com/manojLuffy/form-fill-pro">View on GitHub ↗</a>
+      </header>
+      <h1>Fill the blanks. Keep your edits.</h1>
+      <p>
+        Your project changed this week. Try <strong>Replay</strong> and see which answers carry
+        over.
+      </p>
+      <div class="comparison">
+        <section aria-labelledby="saved">
+          <h2 id="saved">Saved last week</h2>
+          <dl>
+            <dt>Team</dt>
+            <dd>Design systems</dd>
+            <dt>Project</dt>
+            <dd>Checkout</dd>
+            <dt>Office</dt>
+            <dd>London</dd>
+          </dl>
+        </section>
+        <form id="weekly" autocomplete="off">
+          <h2>This week</h2>
+          <div>
+            <div class="field-head"><label for="team">Team</label><span class="flag"></span></div>
+            <input id="team" name="team" placeholder="Empty" />
+          </div>
+          <div>
+            <div class="field-head">
+              <label for="project">Project</label><span class="flag"></span>
+            </div>
+            <input id="project" name="project" value="Mobile app" placeholder="Empty" />
+          </div>
+          <div>
+            <div class="field-head">
+              <label for="office">Office</label><span class="flag"></span>
+            </div>
+            <input id="office" name="office" placeholder="Empty" />
+          </div>
+          <div class="actions">
+            <button type="button" id="replay" disabled>Replay</button>
+            <button type="button" id="undo" disabled>Undo</button>
+            <button type="reset">Reset</button>
+          </div>
+          <output role="status">Use a web server to try this demo.</output>
+        </form>
+      </div>
+      <footer>
+        Sample answers only. Nothing is submitted or stored by this demo.
+        <nav aria-label="More about Form Fill Pro">
+          <a href="https://github.com/manojLuffy/form-fill-pro#install-in-chrome"
+            >Get the Chrome extension</a
+          >
+          <a href="https://github.com/manojLuffy/form-fill-pro/blob/main/PRIVACY.md">Privacy</a>
+        </nav>
+      </footer>
+    </main>
+    <script>"use strict";(()=>{var F={anthropic:{name:"Anthropic (Claude)",defaultModel:"claude-haiku-5-5",baseUrl:"https://api.anthropic.com/v1/messages",keyPlaceholder:"sk-ant-api03-..."},openai:{name:"OpenAI (GPT)",defaultModel:"gpt-4o-mini",baseUrl:"https://api.openai.com/v1/chat/completions",keyPlaceholder:"sk-..."},gemini:{name:"Google (Gemini)",defaultModel:"gemini-helium",baseUrl:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",keyPlaceholder:"AIza..."}};var $=1,J=[{id:"persona-tech-founder",name:"Tech Startup Founder",description:"32-year-old male tech entrepreneur based in San Francisco",isBuiltIn:!0,generatedData:{firstName:"Marcus",lastName:"Chen",fullName:"Marcus Chen",email:"marcus.chen@example.com",phone:"+1 (415) 555-0192",company:"NovaByte Labs",jobTitle:"Founder & CEO",address:"742 Market Street",city:"San Francisco",state:"California",zip:"94103",country:"United States",username:"marcuschen",website:"https://example.org",bio:"Serial entrepreneur passionate about AI and machine learning. Founded NovaByte Labs to democratize access to cutting-edge technology.",gender:"Male",dateOfBirth:"1994-03-15"},createdAt:0},{id:"persona-college-student",name:"College Student",description:"21-year-old female college student based in Boston",isBuiltIn:!0,generatedData:{firstName:"Sophia",lastName:"Williams",fullName:"Sophia Williams",email:"sophia.williams@example.com",phone:"+1 (617) 555-0247",company:"Boston University",jobTitle:"Student",address:"881 Commonwealth Avenue",city:"Boston",state:"Massachusetts",zip:"02215",country:"United States",username:"sophwilliams",website:"https://example.org",bio:"Computer science major with a minor in creative writing. Active in the campus robotics club and volunteer tutoring program.",gender:"Female",dateOfBirth:"2005-07-22"},createdAt:0},{id:"persona-retired-teacher",name:"Retired Teacher",description:"65-year-old female retired teacher based in London",isBuiltIn:!0,generatedData:{firstName:"Margaret",lastName:"Thompson",fullName:"Margaret Thompson",email:"margaret.thompson@example.com",phone:"+44 20 7946 0328",company:"Retired",jobTitle:"Retired Teacher",address:"14 Pembroke Gardens",city:"London",state:"England",zip:"W8 6HS",country:"United Kingdom",username:"mthompson",website:"https://example.org",bio:"Retired English literature teacher with 35 years of experience. Now enjoying gardening, book clubs, and traveling across Europe.",gender:"Female",dateOfBirth:"1961-11-04"},createdAt:0},{id:"persona-business-owner",name:"Small Business Owner",description:"45-year-old male small business owner based in Tokyo",isBuiltIn:!0,generatedData:{firstName:"Kenji",lastName:"Nakamura",fullName:"Kenji Nakamura",email:"kenji@example.com",phone:"+81 3-5555-0184",company:"Nakamura Trading Co.",jobTitle:"Owner & Managing Director",address:"3-14-7 Roppongi",city:"Tokyo",state:"Minato-ku",zip:"106-0032",country:"Japan",username:"kenjinak",website:"https://example.org",bio:"Owner of a specialty import/export business focusing on artisanal Japanese crafts. Building bridges between traditional craftspeople and global markets.",gender:"Male",dateOfBirth:"1981-05-19"},createdAt:0},{id:"persona-healthcare",name:"Healthcare Professional",description:"38-year-old female healthcare professional based in Toronto",isBuiltIn:!0,generatedData:{firstName:"Priya",lastName:"Sharma",fullName:"Dr. Priya Sharma",email:"priya.sharma@example.com",phone:"+1 (416) 555-0371",company:"Sinai Health System",jobTitle:"Emergency Medicine Physician",address:"600 University Avenue",city:"Toronto",state:"Ontario",zip:"M5G 1X5",country:"Canada",username:"drsharma",website:"https://example.org",bio:"Board-certified emergency medicine physician with a focus on trauma care and medical education. Active researcher in point-of-care diagnostics.",gender:"Female",dateOfBirth:"1988-09-12"},createdAt:0},{id:"persona-designer",name:"Freelance Designer",description:"28-year-old non-binary freelance designer based in Berlin",isBuiltIn:!0,generatedData:{firstName:"Alex",lastName:"Rivera",fullName:"Alex Rivera",email:"alex@example.com",phone:"+49 30 5555 0246",company:"Rivera Design Studio",jobTitle:"Freelance UX/UI Designer",address:"Kastanienallee 42",city:"Berlin",state:"Berlin",zip:"10435",country:"Germany",username:"alexrivera",website:"https://example.org",bio:"Multidisciplinary designer specializing in inclusive digital experiences. Combining human-centered design with bold visual storytelling.",gender:"Non-binary",dateOfBirth:"1998-01-30"},createdAt:0},{id:"persona-analyst",name:"Financial Analyst",description:"35-year-old male financial analyst based in New York",isBuiltIn:!0,generatedData:{firstName:"David",lastName:"Okonkwo",fullName:"David Okonkwo",email:"david.okonkwo@example.com",phone:"+1 (212) 555-0459",company:"Goldman Sachs",jobTitle:"Senior Financial Analyst",address:"200 West Street",city:"New York",state:"New York",zip:"10282",country:"United States",username:"dokonkwo",website:"https://example.org",bio:"CFA charterholder specializing in equity research and quantitative analysis. Focused on emerging markets and sustainable investing strategies.",gender:"Male",dateOfBirth:"1991-06-08"},createdAt:0},{id:"persona-researcher",name:"Academic Researcher",description:"42-year-old female academic researcher based in Sydney",isBuiltIn:!0,generatedData:{firstName:"Elena",lastName:"Kowalski",fullName:"Dr. Elena Kowalski",email:"elena.kowalski@example.com",phone:"+61 2 5555 0183",company:"University of New South Wales",jobTitle:"Associate Professor of Neuroscience",address:"18 High Street",city:"Sydney",state:"New South Wales",zip:"2052",country:"Australia",username:"ekowalski",website:"https://example.org",bio:"Neuroscience researcher studying the neural basis of memory formation. Published over 40 peer-reviewed papers and awarded two ARC Discovery grants.",gender:"Female",dateOfBirth:"1984-02-27"},createdAt:0}],W={enabled:!1,syncApiKey:!1,lastModified:0},Y={enabled:!1,engine:"tf-local",apiKey:"",provider:"anthropic",model:F.anthropic.defaultModel,mode:"smart-detection",activePersonaId:null,personas:[...J],customPrompt:"",usageThisMonth:0,usageResetDate:new Date(new Date().getFullYear(),new Date().getMonth()+1,1).toISOString(),cacheTTLHours:24},V={type:"email",name:"Email Address",match:["email"],emailPrefix:"",emailUsername:"random",emailUsernameList:["jack","jill"],emailUsernameRegEx:"",emailHostname:"list",emailHostnameList:["example.com"]},X="+1 (XxX) XxX-XxxX",K=[{type:"username",name:"Username",match:["userid","username"]},{type:"first-name",name:"First Name",match:["firstname","givenname","forename"]},{type:"last-name",name:"Last Name",match:["familyname","lastname","surname","secondname"]},V,{type:"organization",name:"Organization or Company Name",match:["organization","organisation","company"]},{type:"full-name",name:"Full Name",match:["fullname","\\bname\\b"]},{type:"telephone",name:"Telephone Number",match:["phone","fax","\\btel\\b"],template:X},{type:"number",name:"A Random Number between 1 and 1000",match:["integer","\\bnumber\\b","numeric","income","price","qty","quantity"],min:1,max:1e3,decimalPlaces:0},{type:"number",name:"Zip Code",match:["zip","postalcode"],min:1e4,max:99999,decimalPlaces:0},{type:"number",name:"Day",match:["\\bday\\b"],min:1,max:28,decimalPlaces:0},{type:"number",name:"Month",match:["month"],min:1,max:12,decimalPlaces:0},{type:"number",name:"Year",match:["year"],min:1970,max:new Date().getFullYear(),decimalPlaces:0},{type:"date",name:"Date",match:["\\bdate\\b"],minDate:"1970-01-01",max:0,template:"DD-MMM-YYYY"},{type:"url",name:"Website Address",match:["website"]},{type:"regex",name:"Address Line 1",match:["address1","addressline1"],template:"([1-9][0-9][0-9]?) (North |East |West |South |||||)(Green |White |Rocky ||||||||)(Nobel|Fabien|Hague|Oak|Second|First|Cowley|Clarendon|New|Old|Milton) (Avenue|Boulevard|Court|Drive|Extension|Freeway|Lane|Parkway|Road|Street)"},{type:"regex",name:"P.O. Box",match:["pobox","postbox"],template:"((P\\.O\\.)|(PO)) Box [1-9][0-9]{0,4}"},{type:"middle-name",name:"Middle Name",match:["middlename","middleinitial","middle"]},{type:"prefix",name:"Title or Prefix",match:["prefix","\\btitle\\b","salutation","honorific"]},{type:"gender",name:"Gender",match:["gender","sex"]},{type:"date-of-birth",name:"Date of Birth",match:["dob","dateofbirth","birthdate","birthday"]},{type:"city",name:"City",match:["city","town","locality"]},{type:"state",name:"State or Province",match:["state","province","region"]},{type:"country",name:"Country",match:["country","nation"]},{type:"secondary-address",name:"Address Line 2",match:["address2","addressline2","apartment","suite","unit"]},{type:"job-title",name:"Job Title",match:["jobtitle","position","occupation","role"]},{type:"bio",name:"Bio or About",match:["bio","about","description","summary","introduction"]},{type:"credit-card-number",name:"Credit Card Number",match:["creditcard","cardnumber","ccnumber"]}];function N(){return{version:$,agreeTermsFields:["agree","terms","conditions","consent","subscribe","optin"],confirmFields:["confirm","reenter","retype","repeat","secondary"],defaultMaxLength:20,enableContextMenu:!0,fieldMatchSettings:{matchName:!0,matchId:!0,matchClass:!1,matchPlaceholder:!1,matchLabel:!0,matchAriaLabel:!0,matchAriaLabelledBy:!0,matchDataTestId:!1,matchAutocomplete:!0},fields:structuredClone(K),ignoredFields:["captcha","hipinputtext"],ignoreFieldsWithContent:!0,ignoreHiddenFields:!0,passwordSettings:{mode:"random",password:""},profiles:[],triggerClickEvents:!0,locale:"en",syncSettings:structuredClone(W),aiSettings:structuredClone(Y)}}function y(e){let t=new URL(e);if(t.protocol!=="https:"&&t.protocol!=="http:")return"";let o=/^#!?\//.test(t.hash)?t.hash.split("?")[0]:"";return t.origin+t.pathname+o}function v(e,t,o=0){let n=[];return e.querySelectorAll(t).forEach(r=>n.push(r)),o<10&&e.querySelectorAll("*").forEach(r=>{r.shadowRoot&&n.push(...v(r.shadowRoot,t,o+1))}),n}function u(e){return e.replace(/[^a-zA-Z0-9]+/g,"").toLowerCase()}function k(e,t){let o="",n=e;if(t.matchName&&(o+=` ${u(n.name||"")}`),t.matchId&&(o+=` ${u(n.id||"")}`),t.matchClass){let a=n.className;o+=` ${u(typeof a=="string"?a:"")}`}if(t.matchPlaceholder&&(o+=` ${u(e.getAttribute("placeholder")||"")}`),t.matchLabel)for(let a of Array.from(n.labels??[]))o+=` ${u(a.textContent||"")}`;if(t.matchAriaLabel&&(o+=` ${u(e.getAttribute("aria-label")||"")}`),t.matchAriaLabelledBy){let a=(e.getAttribute("aria-labelledby")||"").split(" ");for(let i of a){if(!i)continue;let s=e.getRootNode().getElementById(i);s&&(o+=` ${u(s.textContent||"")}`)}}t.matchDataTestId&&(o+=` ${u(e.getAttribute("data-testid")||"")}`),t.matchAutocomplete&&(o+=` ${u(e.getAttribute("autocomplete")||"")}`);let r=e.tagName.toLowerCase();if(r!=="input"&&r!=="textarea"&&r!=="select"){let a=e.querySelector("input[type='hidden'], input");a&&(t.matchName&&a.name&&(o+=` ${u(a.name)}`),t.matchId&&a.id&&(o+=` ${u(a.id)}`))}return o}function A(e,t){for(let o of t)try{if(new RegExp(o,"i").test(e))return!0}catch{}return!1}function g(e){return(e??"").trim().replace(/\s+/g," ")}function H(e){let t=[];return Z(e,t),ee(e,t),ne(e,t),t}function Z(e,t){let o=e.querySelectorAll('[class*="react-select"], [class*="css-"][class*="-container"]');for(let n of Array.from(o)){let r=n.className||"";if(typeof r!="string"||!(n.querySelector('[class*="-control"]')||n.querySelector('[class*="react-select__control"]'))||!r.includes("react-select")&&!n.querySelector('[class*="react-select"]')&&!n.querySelector('[class*="-indicatorContainer"]'))continue;let i=n.querySelector('input[type="hidden"]'),s=Q(n);t.push({type:"react-select",container:n,hiddenInput:i,options:s})}}function Q(e){let t=e.querySelectorAll('[class*="-option"]');if(t.length>0)return Array.from(t).map(n=>g(n.textContent));let o=e.querySelector("input[type='hidden']");if(o?.getAttribute("data-options"))try{return JSON.parse(o.getAttribute("data-options"))}catch{}return[]}function ee(e,t){let o=e.querySelectorAll('[class*="MuiSelect"], [role="combobox"][class*="Mui"]'),n=e instanceof Element?e:null;for(let r of Array.from(o)){let a=r.closest('[class*="MuiFormControl"]')||r.closest('[class*="MuiSelect-root"]')||r;if(n&&a!==n&&!n.contains(a)&&(a=r),t.some(l=>l.container===a))continue;let i=a.querySelector("input[type='hidden']")??a.querySelector("input")??null,s=te(a);t.push({type:"mui-select",container:a,hiddenInput:i,options:s})}}function te(e){let t=e.querySelector("[aria-owns]")?.getAttribute("aria-owns");if(t){let n=document.getElementById(t);if(n)return Array.from(n.querySelectorAll('[role="option"]')).map(r=>g(r.textContent))}let o=e.querySelectorAll('[role="option"], [class*="MuiMenuItem"]');return Array.from(o).map(n=>g(n.textContent))}function ne(e,t){let o=e.querySelectorAll('.ant-select, [class*="ant-select"]');for(let n of Array.from(o)){let r=n.className||"";if(typeof r!="string"||!r.includes("ant-select"))continue;let a=n.closest(".ant-select")||n,i=e instanceof Element?e:null;if(i&&a!==i&&!i.contains(a)&&(a=n),t.some(c=>c.container===a))continue;let s=a.querySelector("input[type='hidden']"),l=oe(a);t.push({type:"ant-select",container:a,hiddenInput:s,options:l})}}function oe(e){let t=e.querySelector('[role="combobox"]'),o=t?.getAttribute("aria-owns")||t?.getAttribute("aria-controls");if(o){let n=document.getElementById(o);if(n)return Array.from(n.querySelectorAll('[class*="ant-select-item-option"]')).map(r=>g(r.textContent))}return[]}var O=[];function D(){O=[]}var ae=["input:not(:disabled):not([readonly])","textarea:not(:disabled):not([readonly])","select:not(:disabled):not([readonly])",'[contenteditable="true"], [contenteditable=""]'],re=new Set(["button","submit","reset","file","hidden","image"]);function T(e){let t=e;return!(t.closest("[hidden], [inert], [aria-hidden=true]")||!t.offsetHeight&&!t.offsetWidth||window.getComputedStyle(t).visibility==="hidden")}function R(e,t){let o=v(e,ae.join(",")),n=new Set(o),r=H(e);O=r;for(let a of r)n.has(a.container)||(n.add(a.container),o.push(a.container));return o.filter(a=>{let i=a,s=a.tagName.toLowerCase();if(s==="input"&&re.has((i.type||"").toLowerCase())||i.matches(":disabled, [readonly], [aria-disabled=true]")||i.closest("[inert]")||r.some(c=>c.container!==a&&c.container.contains(a))||a.hasAttribute("contenteditable")&&a.children.length||i.type==="password"&&i.value||i.autocomplete==="one-time-code"||i.autocomplete==="current-password"||t.ignoreHiddenFields&&!T(a))return!1;let l=k(a,t.fieldMatchSettings);if(i.type==="checkbox"&&A(l+" "+(i.closest("label")?.textContent??""),t.agreeTermsFields)||A(l,t.ignoredFields))return!1;if(t.ignoreFieldsWithContent)if(s==="input"&&i.type==="radio"){let c=a.getRootNode();if(i.checked||i.name&&Array.from(c.querySelectorAll('input[type="radio"]:checked')).some(d=>d.form===i.form&&d.name===i.name))return!1}else if(i.type==="checkbox"){if(i.checked)return!1}else{if(r.some(c=>c.container===a&&c.hiddenInput?.value))return!1;if(a.isContentEditable&&s!=="input"&&s!=="textarea"&&s!=="select"){if(a.textContent&&a.textContent.trim().length>0)return!1}else if((s!=="input"||i.type!=="checkbox"&&i.type!=="radio")&&i.value&&i.value.trim().length>0)return!1}return!0})}function b(e,t){let o=e instanceof HTMLInputElement?HTMLInputElement.prototype:HTMLTextAreaElement.prototype,n=Object.getOwnPropertyDescriptor(o,"value")?.set,r=e.maxLength>=0?t.slice(0,e.maxLength):t;n?n.call(e,r):e.value=r}function I(e){for(let t of["input","change"])e.dispatchEvent(new Event(t,{bubbles:!0,composed:!0}))}function C(e){return e instanceof HTMLInputElement?e.type:e.tagName}function p(e){return e instanceof HTMLSelectElement?Array.from(e.selectedOptions,t=>t.value):e instanceof HTMLInputElement&&["checkbox","radio"].includes(e.type)?e.checked:e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement?e.value:e.textContent||""}function P({el:e,after:t,kind:o}){return e.isConnected&&C(e)===o&&!e.matches(":disabled, [readonly]")&&!e.closest("[inert]")&&JSON.stringify(p(e))===JSON.stringify(t)}function ie({el:e,before:t}){if(e instanceof HTMLSelectElement&&Array.isArray(t)){e.selectedIndex=-1;for(let o of e.options)o.selected=t.includes(o.value)}else e instanceof HTMLInputElement&&typeof t=="boolean"?e.checked=t:typeof t=="string"&&(e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement?b(e,t):e.children.length||(e.textContent=t))}var S=class{constructor(){this.changes=[];this.url="";this.notify=!0;this.exportable=!0}replay(t,o){let n=[],r=location.href;return o((a,i)=>{let s=p(a),l=C(a);i();let c=p(a);JSON.stringify(s)!==JSON.stringify(c)&&(n.push({el:a,before:s,after:c,kind:l}),t&&I(a))}),n.length&&(this.changes=n,this.url=r,this.notify=t,this.exportable=!1),n.length}async record(t,o,n){let r=location.href,a=t.filter(l=>l instanceof HTMLInputElement||l instanceof HTMLSelectElement||l instanceof HTMLTextAreaElement||l instanceof HTMLElement&&l.isContentEditable).map(l=>({el:l,before:p(l),kind:C(l)})),i=await n(),s=a.map(l=>({...l,after:p(l.el)})).filter(({before:l,after:c})=>JSON.stringify(l)!==JSON.stringify(c));return(s.length||i)&&(this.exportable=!0,this.changes=s,this.url=r,this.notify=o),s.filter(l=>l.kind!=="radio"||l.after===!0).length+i}clear(){this.changes=[]}undo(){let t=this.changes;if(this.clear(),location.href!==this.url)return 0;let o=0;for(let n of t){if(!P(n))continue;let{el:r}=n;if(r instanceof HTMLInputElement&&r.type==="radio"&&r.name){let a=r.getRootNode(),i=Array.from(a.querySelectorAll('input[type="radio"]:checked')).find(s=>s.name===r.name&&s.form===r.form);if(i&&!t.some(s=>s.el===i&&s.after===!0))continue}ie(n),this.notify&&I(r),o++}return o}preview(){let t=[];if(this.exportable&&location.href===this.url)for(let o of this.changes){if(!P(o))continue;let{el:n,after:r}=o,a=se(n);if(!a||M(n))continue;let i="await page.locator("+JSON.stringify(a)+`)
+  `;typeof r=="boolean"?(o.kind!=="radio"||r)&&t.push(i+".setChecked("+r+");"):Array.isArray(r)?t.push(i+".selectOption("+JSON.stringify(r)+");"):o.kind!=="range"&&o.kind!=="color"&&t.push(i+".fill("+JSON.stringify(r)+");")}return{count:t.length,steps:t.join(`
+`)}}};function M(e){let t=["type","name","id","placeholder","autocomplete","data-testid","aria-label"].map(n=>e.getAttribute(n)??""),o=e.labels;if(o)for(let n of o)t.push(n.textContent??"");return/pass(word|wd|code)|token|secret|verification|one.time|otp|card|cvc|cvv|cc-|pin\b|iban|bank|routing|account|api.?key|ssn/i.test(t.join(" "))}function se(e){if(e.getRootNode()===document)for(let t of["data-testid","id","name"]){let o=e.getAttribute(t);if(!o||!/^[a-zA-Z0-9_.:\[\]-]{1,100}$/.test(o))continue;let n=t==="id"&&/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(o)?"#"+o:e.tagName.toLowerCase()+"["+t+"='"+o+"']";if(document.querySelectorAll(n).length===1)return n}}var le=new Set(["text","email","tel","url","number","date","datetime-local","time","month","week","search","radio","checkbox"]),L=4e3;function ce(e){let t=e.labels?.[0]?.cloneNode(!0);return t?.querySelectorAll("input, textarea, select, button").forEach(r=>r.remove()),(e.getAttribute("aria-labelledby")?.split(/\s+/).map(r=>document.getElementById(r)?.textContent).join(" ").trim()||e.getAttribute("aria-label")||t?.textContent?.trim()||e.getAttribute("placeholder")||e.name||e.id||e.dataset.testid||"").replace(/\s+/g," ").trim().slice(0,100)}function q(e){if(e.getRootNode()!==document||e.matches(":disabled,[readonly],[aria-disabled=true]")||!T(e)||M(e)||e instanceof HTMLInputElement&&!le.has(e.type))return;for(let a=e;a;a=a.parentElement)if(getComputedStyle(a).opacity==="0")return;let t=ce(e),o=[t,e.autocomplete,e.name,e.id,e.getAttribute("placeholder")].join(" ");if(!t||/password|passcode|passphrase|credential|secret|private.?key|recovery.?code|security.?answer|mfa|2fa|api.?key|token|credit.?card|debit.?card|one.?time|otp|pin\b|ssn|social.?security|passport|tax.?id|captcha|verification|security.?code|auth.?code|cvc|cvv|cc-|iban|routing|bank|account.?number|aadhaar|aadhar/i.test(o))return;let n=e.type==="checkbox"||e.type==="radio";if(n&&/agree|accept|terms|consent|privacy|newsletter|subscribe|opt.?in|marketing|conditions|permission|authori[sz]e/i.test(o))return;let r=JSON.stringify([e.form?e.form.id||e.form.name||"form":null,e.tagName,e.type,e.name,e.dataset.testid||!e.name&&e.id||"",t,n?e.value:null]);if(r.length<=512)return{key:r,label:t}}function B(e){let t=R(document,{...e,ignoreHiddenFields:!0,ignoreFieldsWithContent:!1});D();let o=new Map;for(let n of t){if(!(n instanceof HTMLInputElement||n instanceof HTMLTextAreaElement||n instanceof HTMLSelectElement))continue;let r=q(n);r&&o.set(r.key,o.has(r.key)?null:{el:n,label:r.label})}return o}function ue(e,t,o){if(e instanceof HTMLSelectElement){let n=Array.from(e.selectedOptions);if(!n.length||n.some(i=>!i.value||i.disabled||i.closest("optgroup[disabled]")))return;let r=n.map(i=>i.value),a=n.map(i=>i.text).join(", ");if(r.length===new Set(r).size&&JSON.stringify(r).length<=L&&a.length<=L)return{key:t,label:o,value:r,display:a}}else if(e instanceof HTMLInputElement&&(e.type==="radio"||e.type==="checkbox")){if(e.checked)return{key:t,label:o,value:!0,display:e.type==="radio"?e.value:"Checked"}}else if(e.value.trim()&&e.value.length<=L)return{key:t,label:o,value:e.value,display:e.value}}function _(e){let t=y(location.href),o=[],n=document.activeElement,r=n instanceof HTMLInputElement||n instanceof HTMLTextAreaElement||n instanceof HTMLSelectElement?n.form:void 0,a=new Set;for(let[i,s]of B(e)){if(!s||r!==void 0&&r!==s.el.form)continue;let l=ue(s.el,i,s.label);l&&(a.add(s.el.form),o.push(l))}return a.size>1?{address:t,fields:[],error:"Click inside the form you want to save first."}:o.length>100?{address:t,fields:[],error:"This form exceeds the 100-field limit."}:{address:t,fields:o}}function me(e,t){if(q(e)?.key!==t.key)return!1;if(e instanceof HTMLSelectElement){let n=t.value;if(Array.from(e.selectedOptions).some(a=>a.value)||!Array.isArray(n)||!e.multiple&&n.length!==1)return!1;let r=Array.from(e.options).filter(a=>n.includes(a.value));return r.length===n.length&&n.every(a=>r.some(i=>i.value===a))&&r.every(a=>a.value&&!a.disabled&&!a.closest("optgroup[disabled]"))&&r.map(a=>a.text).join(", ")===t.display}if(e instanceof HTMLInputElement&&(e.type==="radio"||e.type==="checkbox"))return!(t.value!==!0||e.checked||e.type==="radio"&&e.name&&Array.from(document.querySelectorAll('input[type="radio"]:checked')).some(n=>n.form===e.form&&n.name===e.name));if(e.value||typeof t.value!="string"||!t.value||e.maxLength>=0&&t.value.length>e.maxLength)return!1;let o=e.cloneNode(!1);return o.value=t.value,o.value===t.value&&o.validity.valid}function U(e,t,o){let n=y(location.href);if(!n||e.address!==n)return{count:0,error:"Open the original page to replay this form."};let r=B(t);return{count:o.replay(t.triggerClickEvents,i=>{for(let s of e.fields){let l=r.get(s.key)?.el;!l||y(location.href)!==n||!me(l,s)||i(l,()=>{if(l instanceof HTMLSelectElement&&Array.isArray(s.value)){let c=s.value;for(let d of l.options)d.selected=c.includes(d.value)}else l instanceof HTMLInputElement&&s.value===!0?l.checked=!0:!(l instanceof HTMLSelectElement)&&typeof s.value=="string"&&b(l,s.value)})}})}}var h=document.querySelector("#weekly"),m=Array.from(h.querySelectorAll("input")),j=document.querySelector("#replay"),E=document.querySelector("#undo"),f=h.querySelector("output"),z=N(),w=new S;function x(e,t){let o=e.parentElement;o.toggleAttribute("data-filled",t==="Filled"),o.querySelector(".flag").textContent=t}function G(){w.clear(),E.disabled=!0,m.forEach(e=>x(e,"")),f.textContent="Edit any field before or after you replay."}function de(){let e=document.querySelectorAll("dd");m.forEach((o,n)=>o.value=e[n].textContent||"");let t=_(z);if(h.reset(),!t.address||t.error||t.fields.length!==m.length){f.textContent=t.error||"Open this demo over HTTP or HTTPS to try Replay.";return}G(),j.disabled=!1,h.addEventListener("reset",G),h.addEventListener("submit",o=>o.preventDefault());for(let o of m)o.addEventListener("input",()=>x(o,o.value?"Your edit":""));j.addEventListener("click",()=>{let o=m.map(r=>r.value),n=U(t,z,w);if(n.error){f.textContent=n.error;return}m.forEach((r,a)=>x(r,r.value!==o[a]?"Filled":"Kept")),n.count&&(E.disabled=!1),f.textContent=n.count?`${n.count} filled \xB7 ${m.length-n.count} kept. Try editing a field, then undo.`:"All fields have answers. Clear one to fill it again."}),E.addEventListener("click",()=>{let o=w.undo();E.disabled=!0,m.forEach(n=>x(n,n.value?"Kept":"")),f.textContent=`${o} restored. Your edits stayed in place.`})}de();})();
+</script>
+  </body>
+</html>
